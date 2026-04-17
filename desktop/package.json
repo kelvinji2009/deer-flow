@@ -1,0 +1,51 @@
+{
+  "name": "deer-flow-desktop",
+  "version": "0.1.0",
+  "description": "DeerFlow Desktop Client",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "http-proxy": "^1.18.1"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron"
+    ]
+  },
+  "build": {
+    "appId": "com.deer-flow.desktop",
+    "productName": "DeerFlow",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "identity": null,
+      "category": "public.app-category.developer-tools"
+    },
+    "extraResources": [
+      {
+        "from": "../backend/dist/deer-flow-backend",
+        "to": "app-sidecars/backend/deer-flow-backend"
+      },
+      {
+        "from": "../frontend/.next/standalone",
+        "to": "app-sidecars/frontend"
+      },
+      {
+        "from": "../config.yaml",
+        "to": "app-sidecars/config.yaml"
+      }
+    ]
+  }
+}
